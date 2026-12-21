@@ -1,0 +1,17 @@
+{
+  "models": [
+    {
+      "rate": 2.0,
+      "loss": {
+        "low": 0.0,
+        "high": 2000.0
+      },
+      "currency": "руб.",
+      "period": "год"
+    }
+  ],
+  "risk_threshold": 2500,
+  "plot_dpi": "Agg.draw default100",
+  "timing": "perf_counter_ns; GC вне интервала; PNG не включён",
+  "memory": "один отдельный процесс/операцию/n; без повторов"
+}

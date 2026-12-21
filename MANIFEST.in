@@ -1,5 +1,5 @@
 include AGENTS.md PROJECT_SPEC.md PROGRESS.md
-recursive-include docs *.md
+recursive-include docs *.md *.csv *.json
 recursive-include demo *.md *.py
 recursive-include examples *.md *.py
 recursive-include benchmarks *.md *.py
