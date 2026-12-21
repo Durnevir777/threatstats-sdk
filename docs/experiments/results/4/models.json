@@ -1,0 +1,36 @@
+{
+  "models": {
+    "constant": {
+      "probability": 0.25,
+      "loss": {
+        "amount": 1000.0
+      },
+      "currency": "руб.",
+      "period": "год"
+    },
+    "uniform": {
+      "probability": 0.25,
+      "loss": {
+        "low": 0.0,
+        "high": 2000.0
+      },
+      "currency": "руб.",
+      "period": "год"
+    },
+    "lognormal": {
+      "probability": 0.25,
+      "loss": {
+        "mu": 5.782755278982137,
+        "sigma": 1.5
+      },
+      "currency": "руб.",
+      "period": "год"
+    }
+  },
+  "thresholds": [
+    500,
+    1000,
+    5000,
+    10000
+  ]
+}

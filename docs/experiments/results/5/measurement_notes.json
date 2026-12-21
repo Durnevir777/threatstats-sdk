@@ -1,0 +1,8 @@
+{
+  "initial_method": "RSS /proc/statm + peak getrusage",
+  "problem": "В некоторых строках RSS after выше high-water из другого источника",
+  "correction": "Повторить только память; VmRSS/VmHWM одним чтением /proc/self/status",
+  "timing_repeated": false,
+  "rss_includes_tracemalloc_overhead": true,
+  "initial_data": "memory_initial_mixed_sources.csv"
+}

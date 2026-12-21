@@ -346,3 +346,26 @@ def test_million_iterations_keep_event_loop_alive(gui: Any) -> None:
     assert app.session.analysis.summary.n == 1_000_000
     assert not app.session.data.losses.flags.writeable
     assert len(ticks) > 3 and not errors
+
+
+def test_progress_returns_to_zero_after_success_error_and_cancel(
+    gui: Any, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """Индикатор не оставляет заполненный сегмент после любой развязки."""
+    app, errors = gui
+    app.run()
+    app.progress.configure(value=37)
+    drive(app)
+    assert float(app.progress["value"]) == 0
+    app.run()
+    app.progress.configure(value=37)
+    app.cancel()
+    assert float(app.progress["value"]) == 0
+    monkeypatch.setattr(
+        "demo.app.filedialog.askopenfilename",
+        lambda **kwargs: str(tmp_path / "missing.csv"),
+    )
+    app.import_csv()
+    app.progress.configure(value=37)
+    drive(app)
+    assert errors and float(app.progress["value"]) == 0

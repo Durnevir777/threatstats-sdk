@@ -1,0 +1,46 @@
+{
+  "scenarios": [
+    {
+      "probability": 0.08,
+      "loss": {
+        "mu": 13.815510557964274,
+        "sigma": 0.7
+      },
+      "currency": "руб.",
+      "period": "год"
+    },
+    {
+      "rate": 1.5,
+      "loss": {
+        "low": 50000.0,
+        "high": 200000.0
+      },
+      "currency": "руб.",
+      "period": "год"
+    },
+    {
+      "rate": 4.0,
+      "loss": {
+        "amount": 25000.0
+      },
+      "currency": "руб.",
+      "period": "год"
+    }
+  ],
+  "n_simulations": 100000,
+  "seed": 2026,
+  "currency": "руб.",
+  "period": "год",
+  "max_events": 10000000,
+  "rng": "PCG64",
+  "algorithm": "compound-v1-block65536",
+  "sdk_version": "0.1.0",
+  "python_version": "3.12.14",
+  "numpy_version": "2.5.5",
+  "scipy_version": "1.18.1",
+  "assumptions": [
+    "independent_scenarios",
+    "iid_severities",
+    "severity_independent_of_count"
+  ]
+}

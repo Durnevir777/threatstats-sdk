@@ -1,0 +1,29 @@
+{
+  "normal": "Normal(0,1)",
+  "exponential": "Exp(scale=1)",
+  "bernoulli": "Bernoulli(.3)",
+  "rare_loss": "100*Bernoulli(.01)",
+  "wilson_probabilities": [
+    0.0,
+    0.001,
+    0.01,
+    0.5,
+    0.99,
+    0.999,
+    1.0
+  ],
+  "sizes": [
+    10,
+    30,
+    100,
+    1000
+  ],
+  "levels": [
+    0.9,
+    0.95,
+    0.99
+  ],
+  "repeats": 1000,
+  "uncertainty": "Clopper-Pearson95%; binomial MC SE",
+  "coupling": "Для каждого повтора три c используют одну выборку"
+}

@@ -1,0 +1,46 @@
+{
+  "summary": {
+    "n": 100000,
+    "mean": 389026.89396210405,
+    "median": 281042.3124118351,
+    "minimum": 0.0,
+    "maximum": 13429681.452195803,
+    "variance": 230202284151.46295,
+    "standard_deviation": 479794.0017877078,
+    "ddof": 1,
+    "quantiles": [
+      [
+        0.25,
+        168860.5047524974
+      ],
+      [
+        0.5,
+        281042.3124118351
+      ],
+      [
+        0.75,
+        432254.3885733074
+      ]
+    ],
+    "quantile_method": "linear"
+  },
+  "mean_ci": {
+    "estimate": 389026.89396210405,
+    "lower": 386053.11857984844,
+    "upper": 392000.66934435966,
+    "confidence": 0.95,
+    "method": "student_t",
+    "n": 100000,
+    "successes": null
+  },
+  "risk": {
+    "estimate": 0.56752,
+    "lower": 0.5644468752202986,
+    "upper": 0.5705879374729782,
+    "confidence": 0.95,
+    "method": "wilson",
+    "n": 100000,
+    "successes": 56752,
+    "threshold": 250000.0
+  }
+}

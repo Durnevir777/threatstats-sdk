@@ -1,0 +1,41 @@
+{
+  "mode": "full",
+  "started_utc": "2026-12-21T18:49:17.452172+00:00",
+  "environment": {
+    "python": "3.12.14",
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "architecture": "x86_64",
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "visible_cpus": 3,
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "sdk": "0.1.0",
+    "meminfo": [
+      "MemTotal:       10207456 kB",
+      "MemAvailable:    8979880 kB"
+    ],
+    "memory.max": "8589934592",
+    "cpu.max": "200000 100000"
+  },
+  "root_seed": 2026,
+  "rng": "PCG64",
+  "synthetic": true,
+  "seed_scheme": "SeedSequence([2026, experiment, case,n,rep])",
+  "sizes": [
+    100,
+    1000,
+    10000,
+    100000,
+    1000000
+  ],
+  "convergence_repeats": 30,
+  "interval_repeats": 1000,
+  "timing_repeats": 10,
+  "assumptions": [
+    "iid",
+    "independent_scenarios",
+    "finite_variance",
+    "float64"
+  ]
+}
