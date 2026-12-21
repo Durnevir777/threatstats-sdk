@@ -22,7 +22,7 @@ workflow не используется как доказательство ус�
 | GUI состояние/отмена/ресурсы | Session, JobRunner spawn, один canvas | Авто: test_state_jobs.py, test_gui.py; Владелец №9/12 | Экспорт завершается перед закрытием |
 | GUI индикатор | progress.start/stop | Авто: test_progress_returns_to_zero_after_success_error_and_cancel | Проверены успех, ошибка worker и отмена; дизайн сохранён |
 | Кириллица/масштаб | Системные шрифты/DPI, прокрутка | Владелец №3/14; Codex Linux Tk8.6/Xvfb, Tk scale probes этапа5 | Конкретные DPI Windows не предоставлены |
-| Windows/Linux | Python3.12, CI matrix | PR5 CI run50866381064: оба jobs success; этап6 CI оценивается по PR6 | Codex не выполнял нативное ручное Windows-тестирование |
+| Windows/Linux | Python3.12, CI matrix | PR6 CI run50876382656/d03112e: Ubuntu и Windows jobs success | Codex не выполнял нативное ручное Windows-тестирование |
 | Установка/сборка | setuptools/build, py.typed | Авто:565 тестов, отдельный wheel venv, pip check | Лицензия ещё не выбрана; PyPI не публиковался |
 | Исследования | benchmarks.experiments/report | Полный режим:30 повторов сходимости,1000 покрытия,10 timing + прогрев | Облачные время/RSS не универсальны |
 
