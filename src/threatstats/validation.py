@@ -73,10 +73,16 @@ def sample(data: ArrayLike, *, min_size: int = 1) -> NDArray[np.float64]:
         raise ValueError("data: требуется одномерная выборка")
     if shape[0] < min_size:
         raise ValueError(f"data: требуется не менее {min_size} наблюдений")
-    objects = np.asarray(data, dtype=object)
-    for item in objects:
-        if isinstance(item, (bool, np.bool_)) or not isinstance(item, Real):
-            raise TypeError("data: нужны вещественные элементы, не bool")
+    if isinstance(data, np.ndarray) and data.dtype.kind in "iuf":
+        # Готовые числовые массивы проверяются векторно без object-копии.
+        objects = data
+    else:
+        objects = np.asarray(data, dtype=object)
+        for item in objects:
+            if isinstance(item, (bool, np.bool_)) or not isinstance(
+                item, Real
+            ):
+                raise TypeError("data: нужны вещественные элементы, не bool")
     try:
         with np.errstate(over="raise", invalid="raise"):
             result = np.array(objects, dtype=np.float64, copy=True)

@@ -1,5 +1,19 @@
 """Статистические оценки и доверительные интервалы ThreatStats SDK."""
 
+from .models import (
+    BernoulliThreat,
+    PoissonThreat,
+    ConstantLoss,
+    UniformLoss,
+    LognormalLoss,
+)
+from .simulation import ExperimentMetadata, SimulationResult, simulate
+from .risk import (
+    ExceedanceProbability,
+    analytical_expected_loss,
+    expected_loss,
+    exceedance_probability,
+)
 from .statistics import (
     ConfidenceInterval,
     DescriptiveStatistics,
@@ -19,6 +33,18 @@ __version__: str = "0.1.0"
 
 __all__: list[str] = [
     "__version__",
+    "BernoulliThreat",
+    "PoissonThreat",
+    "ConstantLoss",
+    "UniformLoss",
+    "LognormalLoss",
+    "ExperimentMetadata",
+    "SimulationResult",
+    "simulate",
+    "ExceedanceProbability",
+    "analytical_expected_loss",
+    "expected_loss",
+    "exceedance_probability",
     "ConfidenceInterval",
     "DescriptiveStatistics",
     "describe",
