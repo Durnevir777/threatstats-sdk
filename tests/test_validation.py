@@ -170,7 +170,9 @@ def test_large_interval_with_representable_variance_is_finite() -> None:
     assert result.lower == -result.upper
 
 
-@pytest.mark.parametrize("data", [None, {}, iter([1, 2]), True, np.bool_(False)])
+@pytest.mark.parametrize(
+    "data", [None, {}, iter([1, 2]), True, np.bool_(False)]
+)
 def test_unsupported_container(data: Any) -> None:
     with pytest.raises(TypeError):
         mean(data)

@@ -8,10 +8,9 @@ Python-библиотека для расчёта и визуализации с
 
 ## Текущий статус
 
-Версия **0.1.0**, этап 2: реализованы описательная статистика и доверительные
-интервалы среднего по Стьюденту и доли по Уилсону с валидацией данных.
-Модели угроз, Monte Carlo, визуализация, импорт/экспорт и GUI пока
-не реализованы. Требования: [PROJECT_SPEC.md](PROJECT_SPEC.md).
+Версия **0.1.0**, этап 3: описательная статистика, интервалы, модели
+Bernoulli/Poisson, Monte Carlo и оценки риска с валидацией данных.
+Визуализация, импорт/экспорт и GUI пока не реализованы. Требования: [PROJECT_SPEC.md](PROJECT_SPEC.md).
 Ход разработки: [PROGRESS.md](PROGRESS.md).
 
 ## Требования и установка
@@ -85,6 +84,36 @@ print(proportion_confidence_interval(successes=3, trials=10))
 применяется к независимым испытаниям с общей вероятностью успеха.
 Полные сигнатуры, структуры результатов и численные ограничения:
 [документация API](docs/api.md).
+
+## Моделирование риска
+
+```python
+from threatstats import (
+    PoissonThreat, UniformLoss, simulate, expected_loss,
+    analytical_expected_loss, exceedance_probability,
+)
+
+model = PoissonThreat(
+    rate=2, loss=UniformLoss(100, 500), currency="RUB", period="year"
+)
+result = simulate(model, 100_000, seed=2026)
+print(analytical_expected_loss(model))       # 600.0 RUB/year
+print(expected_loss(result))                # среднее и интервал Стьюдента
+print(exceedance_probability(result, 1000))  # строго P(L > 1000), Уилсон
+print(result.metadata)                      # параметры и окружение
+```
+
+Поддерживаются ConstantLoss, UniformLoss, LognormalLoss и BernoulliThreat.
+Для суммы независимых сценариев передайте список моделей с одинаковыми
+currency и period. Используется только локальный PCG64; повторяемость
+требует одинаковых seed, параметров, порядка сценариев, алгоритма и версий.
+`max_events=10_000_000` ограничивает число событий на весь эксперимент:
+при превышении выдаётся ошибка, события и ущерб не усекаются.
+
+[Контракты и предположения моделей](docs/simulation.md).
+Практический учебный пример: `python examples/threat_simulation.py`.
+Проверка миллиона периодов: `python benchmarks/million_iterations.py`.
+Оба скрипта работают после установки SDK и не записывают файлы.
 
 ## Разработка и проверки
 
