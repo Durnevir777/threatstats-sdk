@@ -7,6 +7,7 @@ from math import exp, fsum
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
 
+from .data import LossSample
 from .models import (
     BernoulliThreat,
     ConstantLoss,
@@ -35,10 +36,12 @@ class ExceedanceProbability(ConfidenceInterval):
 
 
 def _loss_sample(
-    data: ArrayLike | SimulationResult, min_size: int
+    data: ArrayLike | SimulationResult | LossSample, min_size: int
 ) -> NDArray[np.float64]:
     values = sample(
-        data.losses if isinstance(data, SimulationResult) else data,
+        data.losses
+        if isinstance(data, (SimulationResult, LossSample))
+        else data,
         min_size=min_size,
     )
     if np.any(values < 0):
@@ -47,7 +50,9 @@ def _loss_sample(
 
 
 def expected_loss(
-    data: ArrayLike | SimulationResult, *, confidence: float = 0.95
+    data: ArrayLike | SimulationResult | LossSample,
+    *,
+    confidence: float = 0.95,
 ) -> ConfidenceInterval:
     """Средний ущерб и интервал Стьюдента по неотрицательной выборке n >= 2.
 
@@ -60,7 +65,7 @@ def expected_loss(
 
 
 def exceedance_probability(
-    data: ArrayLike | SimulationResult,
+    data: ArrayLike | SimulationResult | LossSample,
     threshold: float,
     *,
     confidence: float = 0.95,

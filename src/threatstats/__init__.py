@@ -1,5 +1,13 @@
 """Статистические оценки и доверительные интервалы ThreatStats SDK."""
 
+from .data import LossSample
+from .io import load_csv, export_csv, export_json, export_png
+from .visualization import (
+    plot_distribution,
+    plot_ecdf,
+    plot_convergence,
+    plot_exceedance,
+)
 from .models import (
     BernoulliThreat,
     PoissonThreat,
@@ -33,6 +41,15 @@ __version__: str = "0.1.0"
 
 __all__: list[str] = [
     "__version__",
+    "LossSample",
+    "load_csv",
+    "export_csv",
+    "export_json",
+    "export_png",
+    "plot_distribution",
+    "plot_ecdf",
+    "plot_convergence",
+    "plot_exceedance",
     "BernoulliThreat",
     "PoissonThreat",
     "ConstantLoss",

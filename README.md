@@ -8,16 +8,16 @@ Python-библиотека для расчёта и визуализации с
 
 ## Текущий статус
 
-Версия **0.1.0**, этап 3: описательная статистика, интервалы, модели
+Версия **0.1.0**, этап 4: описательная статистика, интервалы, модели
 Bernoulli/Poisson, Monte Carlo и оценки риска с валидацией данных.
-Визуализация, импорт/экспорт и GUI пока не реализованы. Требования: [PROJECT_SPEC.md](PROJECT_SPEC.md).
+Добавлены четыре графика и обмен CSV/JSON/PNG. GUI пока не реализован. Требования: [PROJECT_SPEC.md](PROJECT_SPEC.md).
 Ход разработки: [PROGRESS.md](PROGRESS.md).
 
 ## Требования и установка
 
 Целевая и проверяемая версия — Python 3.12, ОС — Linux и Windows.
 Метаданные допускают Python >= 3.12; более новые версии пока не проверяются.
-NumPy, SciPy и Matplotlib устанавливаются как зависимости будущего SDK.
+NumPy, SciPy и Matplotlib устанавливаются как зависимости SDK.
 Tkinter понадобится только демонстрационному приложению; он поставляется
 с Python либо устанавливается средствами ОС, а не через pip.
 
@@ -115,6 +115,34 @@ currency и period. Используется только локальный PCG
 Проверка миллиона периодов: `python benchmarks/million_iterations.py`.
 Оба скрипта работают после установки SDK и не записывают файлы.
 
+## Визуализация и файлы
+
+Используя `result` и `model` из предыдущего примера:
+
+```python
+from pathlib import Path
+from threatstats import plot_convergence, export_png, export_csv, load_csv
+
+folder = Path("outputs/example")
+folder.mkdir(parents=True, exist_ok=True)
+figure = plot_convergence(result, analytical=analytical_expected_loss(model))
+export_png(figure, folder / "сходимость.png")
+csv_path, json_path = export_csv(result, folder / "ущерб.csv", thresholds=[1000])
+loaded = load_csv(csv_path, currency="RUB", period="year")
+figure.clear()
+```
+
+Также доступны `plot_distribution`, `plot_ecdf`, `plot_exceedance` и
+`export_json`. Графики возвращают Figure, поддерживают Axes, используют
+DejaVu Sans с кириллицей и не открывают окна. `matplotlib.pyplot` и Tkinter
+не загружаются при импорте SDK. Сходимость считается по готовой выборке.
+
+CSV сохраняется вместе с JSON, содержащим единицы, модели и метаданные.
+Существующие файлы защищены: перезапись только с `overwrite=True`.
+[Контракты графиков и форматов](docs/visualization_io.md).
+Полный пример с четырьмя PNG:
+`python examples/visualization_and_export.py --output outputs/stage4`.
+
 ## Разработка и проверки
 
 ```bash
@@ -146,7 +174,7 @@ src/threatstats/   # устанавливаемый SDK: валидация, с�
 tests/            # автоматические тесты
 demo/             # место для будущего приложения Tkinter
 examples/         # примеры использования
-benchmarks/       # будущие измерения производительности
+benchmarks/       # измерения производительности
 docs/             # документация и решения
 ```
 
