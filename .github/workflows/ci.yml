@@ -26,15 +26,34 @@ jobs:
           cache-dependency-path: pyproject.toml
       - name: Установка для разработки
         run: python -m pip install -e ".[dev]"
-      - name: Тесты и покрытие
+      - name: Ruff
+        run: python -m ruff check src tests demo examples benchmarks
+      - name: Дисплей для GUI-тестов Linux
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y xvfb xfonts-base python3-tk
+      - name: Проверка Tk на виртуальном дисплее
+        if: runner.os == 'Linux'
+        run: xvfb-run -a python -c "import tkinter as tk; root = tk.Tk(); print(tk.TkVersion); root.destroy()"
+      - name: Тесты и покрытие Linux
+        if: runner.os == 'Linux'
+        run: xvfb-run -a -s "-screen 0 1024x768x24" python -m pytest --cov=threatstats --cov-report=term-missing
+      - name: Тесты и покрытие Windows
+        if: runner.os == 'Windows'
         run: python -m pytest --cov=threatstats --cov-report=term-missing
+      - name: Отдельное покрытие demo на Linux
+        if: runner.os == 'Linux'
+        run: xvfb-run -a -s "-screen 0 1024x768x24" python -m pytest tests/demo --cov=demo --cov-fail-under=0 --cov-report=term-missing
       - name: Сборка sdist и wheel
         run: python -m build
       - name: Установка собранного wheel
         run: python -m pip install --no-index --find-links=dist --force-reinstall --no-deps threatstats
       - name: Изолированный импорт
         run: python -I -c "import threatstats; from importlib.metadata import version; assert threatstats.__version__ == version('threatstats'); print(threatstats.__version__)"
-      - name: Тестирование установленного wheel
+      - name: Тестирование установленного wheel Linux
+        if: runner.os == 'Linux'
+        run: xvfb-run -a -s "-screen 0 1024x768x24" python -m pytest
+      - name: Тестирование установленного wheel Windows
+        if: runner.os == 'Windows'
         run: python -m pytest
       - name: Проверка зависимостей
         run: python -m pip check

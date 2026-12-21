@@ -8,9 +8,9 @@ Python-библиотека для расчёта и визуализации с
 
 ## Текущий статус
 
-Версия **0.1.0**, этап 4: описательная статистика, интервалы, модели
+Версия **0.1.0**, этап 5: описательная статистика, интервалы, модели
 Bernoulli/Poisson, Monte Carlo и оценки риска с валидацией данных.
-Добавлены четыре графика и обмен CSV/JSON/PNG. GUI пока не реализован. Требования: [PROJECT_SPEC.md](PROJECT_SPEC.md).
+Добавлены четыре графика и обмен CSV/JSON/PNG. Добавлено отдельное демонстрационное приложение Tkinter/ttk. Требования: [PROJECT_SPEC.md](PROJECT_SPEC.md).
 Ход разработки: [PROGRESS.md](PROGRESS.md).
 
 ## Требования и установка
@@ -143,10 +143,27 @@ CSV сохраняется вместе с JSON, содержащим едини
 Полный пример с четырьмя PNG:
 `python examples/visualization_and_export.py --output outputs/stage4`.
 
+## Демонстрационное приложение
+
+Из корня репозитория после установки SDK и при наличии Tkinter/дисплея:
+
+```bash
+python -m demo.app
+```
+
+Пять вкладок: моделирование, статистика, риск, четыре графика и сведения
+о программе. Редактор угроз, синтетические примеры, импорт CSV, экспорт
+CSV/JSON/PNG; фоновые процессы, отмена и защита от устаревших результатов.
+Ядро SDK остаётся независимым от GUI; demo не включается в wheel.
+
+[Руководство приложения](demo/README.md) ·
+[Установка на Windows для начинающих](docs/windows_demo.md).
+
 ## Разработка и проверки
 
 ```bash
 python -m pip install -e ".[dev]"
+python -m ruff check src tests demo examples benchmarks
 python -m pytest
 python -m pytest --cov=threatstats --cov-report=term-missing
 python -m build
@@ -165,14 +182,16 @@ python -m pip check
 
 GitHub Actions выполняет проверки на Python 3.12 в Ubuntu и Windows.
 Локальный Linux-запуск не подтверждает результат Windows CI.
-Порог покрытия строк и ветвей — 95%; предупреждения в тестах считаются ошибками.
+Порог покрытия ядра — 95%; GUI измеряется отдельно. Предупреждения тестов — ошибки.
+Для полного GUI-прогона на Linux используйте Xvfb; без дисплея GUI smoke-тесты
+пропускаются. Отдельно: `python -m pytest tests/demo --cov=demo --cov-fail-under=0`.
 
 ## Структура
 
 ```text
 src/threatstats/   # устанавливаемый SDK: валидация, статистика, типы результатов
 tests/            # автоматические тесты
-demo/             # место для будущего приложения Tkinter
+demo/             # демонстрация Tkinter/ttk как отдельный клиент SDK
 examples/         # примеры использования
 benchmarks/       # измерения производительности
 docs/             # документация и решения
