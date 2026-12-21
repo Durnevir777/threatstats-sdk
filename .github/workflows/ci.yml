@@ -1,0 +1,40 @@
+name: Проверка пакета
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Python 3.12 / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Установка для разработки
+        run: python -m pip install -e ".[dev]"
+      - name: Тесты и покрытие
+        run: python -m pytest --cov=threatstats --cov-report=term-missing
+      - name: Сборка sdist и wheel
+        run: python -m build
+      - name: Установка собранного wheel
+        run: python -m pip install --no-index --find-links=dist --force-reinstall --no-deps threatstats
+      - name: Изолированный импорт
+        run: python -I -c "import threatstats; from importlib.metadata import version; assert threatstats.__version__ == version('threatstats'); print(threatstats.__version__)"
+      - name: Тестирование установленного wheel
+        run: python -m pytest
+      - name: Проверка зависимостей
+        run: python -m pip check
