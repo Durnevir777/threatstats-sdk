@@ -1,12 +1,15 @@
 # Примеры
 
-На этапе 1 доступен только импорт версии:
+Статистика и интервалы (этап 2):
 
 ```python
-import threatstats
+from threatstats import describe, mean_confidence_interval
 
-print(threatstats.__version__)
+summary = describe([1, 2, 4, 5], quantiles=[0.1, 0.9])
+print(summary)
+print(mean_confidence_interval([1, 2, 4, 5]))
 ```
 
-В следующих этапах здесь появятся запускаемые примеры статистики,
-моделирования и экспорта с синтетическими данными и фиксированным seed.
+Полные контракты: [API](../docs/api.md).
+Примеры моделирования и экспорта появятся на следующих этапах;
+они будут использовать синтетические данные и фиксированный seed.
